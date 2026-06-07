@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Terserah Studio — web demo sederhana untuk coba-coba." />
+    <title>Terserah Studio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Lewati ke konten</a>
+
+    <header class="header" role="banner">
+      <div class="container header__inner">
+        <a class="brand" href="#top" aria-label="Terserah Studio">
+          <span class="brand__logo" aria-hidden="true">TS</span>
+          <span class="brand__name">Terserah Studio</span>
+        </a>
+
+        <nav class="nav" aria-label="Navigasi utama">
+          <a class="nav__link" href="#fitur">Fitur</a>
+          <a class="nav__link" href="#galeri">Galeri</a>
+          <a class="nav__link" href="#kontak">Kontak</a>
+        </nav>
+
+        <div class="header__actions">
+          <button class="btn btn--ghost" id="themeToggle" type="button" aria-label="Ganti tema">
+            <span aria-hidden="true" id="themeIcon">🌙</span>
+            <span class="btn__label">Tema</span>
+          </button>
+          <a class="btn btn--primary" href="#kontak">Coba Demo</a>
+        </div>
+
+        <button class="hamburger" id="menuToggle" type="button" aria-label="Buka menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+
+      <div class="mobile-nav container" id="mobileNav" hidden>
+        <a class="mobile-nav__link" href="#fitur">Fitur</a>
+        <a class="mobile-nav__link" href="#galeri">Galeri</a>
+        <a class="mobile-nav__link" href="#kontak">Kontak</a>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="hero" id="top">
+        <div class="container hero__inner">
+          <div class="hero__content">
+            <p class="badge">Website demo • HTML/CSS/JS</p>
+            <h1 class="hero__title">Web sederhana buat “coba dulu”.</h1>
+            <p class="hero__subtitle">
+              Ini contoh landing page mini dengan layout rapi, responsif, tombol ganti tema, dan form
+              kontak (dummy). Kamu bisa edit teks/warna sesukamu.
+            </p>
+
+            <div class="hero__cta">
+              <a class="btn btn--primary" href="#fitur">Lihat Fitur</a>
+              <a class="btn btn--ghost" href="#galeri">Lihat Galeri</a>
+            </div>
+
+            <div class="stats" aria-label="Statistik ringkas">
+              <div class="stat">
+                <div class="stat__num">3</div>
+                <div class="stat__label">File</div>
+              </div>
+              <div class="stat">
+                <div class="stat__num">1</div>
+                <div class="stat__label">Halaman</div>
+              </div>
+              <div class="stat">
+                <div class="stat__num">0</div>
+                <div class="stat__label">Build step</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero__card" aria-label="Kartu contoh">
+            <div class="card">
+              <div class="card__top">
+                <div class="chip">Preview</div>
+                <div class="dot-row" aria-hidden="true">
+                  <span class="dot dot--r"></span>
+                  <span class="dot dot--y"></span>
+                  <span class="dot dot--g"></span>
+                </div>
+              </div>
+              <div class="card__body">
+                <p class="mono">/tersarah-web</p>
+                <h2 class="card__title">Terserah Studio</h2>
+                <p class="card__text">
+                  Start kecil. Iterasi cepat. Buat versi berikutnya kapan pun kamu mau.
+                </p>
+                <ul class="checklist">
+                  <li>Responsif</li>
+                  <li>Light/Dark mode</li>
+                  <li>Animasi halus</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="fitur">
+        <div class="container">
+          <div class="section__head">
+            <h2 class="section__title">Fitur yang ada</h2>
+            <p class="section__subtitle">Sengaja simpel biar gampang dioprek.</p>
+          </div>
+
+          <div class="grid">
+            <article class="feature">
+              <h3 class="feature__title">Desain rapi</h3>
+              <p class="feature__text">Typography enak dilihat, spacing konsisten, dan warna aman.</p>
+            </article>
+            <article class="feature">
+              <h3 class="feature__title">Tema gelap</h3>
+              <p class="feature__text">Toggle tema + tersimpan di browser (localStorage).</p>
+            </article>
+            <article class="feature">
+              <h3 class="feature__title">Tanpa framework</h3>
+              <p class="feature__text">Cukup buka file HTML, atau jalankan server lokal.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section--alt" id="galeri">
+        <div class="container">
+          <div class="section__head">
+            <h2 class="section__title">Galeri (dummy)</h2>
+            <p class="section__subtitle">Kartu-kartu ini bisa kamu ganti jadi portfolio.</p>
+          </div>
+
+          <div class="gallery">
+            <a class="shot" href="#kontak" aria-label="Project: Kopi Senja">
+              <div class="shot__img shot__img--a"></div>
+              <div class="shot__meta">
+                <div class="shot__title">Kopi Senja</div>
+                <div class="shot__desc">Landing page</div>
+              </div>
+            </a>
+            <a class="shot" href="#kontak" aria-label="Project: Catatan Harian">
+              <div class="shot__img shot__img--b"></div>
+              <div class="shot__meta">
+                <div class="shot__title">Catatan Harian</div>
+                <div class="shot__desc">UI kit</div>
+              </div>
+            </a>
+            <a class="shot" href="#kontak" aria-label="Project: Toko Mini">
+              <div class="shot__img shot__img--c"></div>
+              <div class="shot__meta">
+                <div class="shot__title">Toko Mini</div>
+                <div class="shot__desc">E-commerce mock</div>
+              </div>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="kontak">
+        <div class="container">
+          <div class="section__head">
+            <h2 class="section__title">Kontak (dummy)</h2>
+            <p class="section__subtitle">
+              Form ini tidak mengirim ke mana-mana—cuma contoh validasi + notifikasi.
+            </p>
+          </div>
+
+          <div class="contact">
+            <form class="form" id="contactForm">
+              <label class="field">
+                <span class="field__label">Nama</span>
+                <input class="field__input" name="name" autocomplete="name" placeholder="Nama kamu" required />
+              </label>
+              <label class="field">
+                <span class="field__label">Email</span>
+                <input
+                  class="field__input"
+                  type="email"
+                  name="email"
+                  autocomplete="email"
+                  placeholder="kamu@contoh.com"
+                  required
+                />
+              </label>
+              <label class="field field--full">
+                <span class="field__label">Pesan</span>
+                <textarea class="field__input field__textarea" name="message" rows="4" placeholder="Tulis pesan..." required></textarea>
+              </label>
+              <div class="form__actions field--full">
+                <button class="btn btn--primary" type="submit">Kirim (simulasi)</button>
+                <button class="btn btn--ghost" type="reset">Reset</button>
+              </div>
+            </form>
+
+            <aside class="aside">
+              <div class="aside__box">
+                <h3 class="aside__title">Biar gampang lanjut:</h3>
+                <ol class="aside__list">
+                  <li>Ubah judul & copywriting</li>
+                  <li>Ganti 3 kartu jadi project kamu</li>
+                  <li>Kalau mau, sambungkan form ke backend</li>
+                </ol>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer__inner">
+        <p>© <span id="year"></span> Terserah Studio. Bebas dipakai buat belajar.</p>
+        <a class="footer__link" href="#top">Kembali ke atas</a>
+      </div>
+    </footer>
+
+    <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true" hidden>
+      <div class="toast__msg" id="toastMsg"></div>
+      <button class="toast__close" id="toastClose" type="button" aria-label="Tutup">×</button>
+    </div>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
+
