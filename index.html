@@ -11,7 +11,373 @@
       href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="./styles.css" />
+    <style>
+      :root{
+        --bg: #0b1020;
+        --panel: rgba(255,255,255,.06);
+        --panel-2: rgba(255,255,255,.08);
+        --text: rgba(255,255,255,.9);
+        --muted: rgba(255,255,255,.7);
+        --border: rgba(255,255,255,.14);
+        --brand: #7c5cff;
+        --brand-2: #00d4ff;
+        --shadow: 0 20px 60px rgba(0,0,0,.35);
+        --radius: 16px;
+        --max: 1100px;
+      }
+
+      [data-theme="light"]{
+        --bg: #f6f7fb;
+        --panel: rgba(0,0,0,.05);
+        --panel-2: rgba(0,0,0,.07);
+        --text: rgba(0,0,0,.9);
+        --muted: rgba(0,0,0,.7);
+        --border: rgba(0,0,0,.12);
+        --shadow: 0 20px 60px rgba(0,0,0,.14);
+      }
+
+      *{box-sizing:border-box}
+      html{scroll-behavior:smooth}
+      body{
+        margin:0;
+        font-family: "Plus Jakarta Sans", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+        background:
+          radial-gradient(1200px 700px at 15% 10%, rgba(124,92,255,.35), transparent 55%),
+          radial-gradient(900px 500px at 85% 15%, rgba(0,212,255,.22), transparent 55%),
+          radial-gradient(900px 600px at 50% 85%, rgba(124,92,255,.18), transparent 55%),
+          var(--bg);
+        color: var(--text);
+        line-height: 1.5;
+      }
+
+      a{color:inherit}
+      .container{max-width:var(--max); margin:0 auto; padding:0 20px}
+
+      .skip-link{
+        position:absolute; left:-999px; top:12px;
+        background: var(--text);
+        color: var(--bg);
+        padding: 10px 12px;
+        border-radius: 12px;
+        z-index: 9999;
+      }
+      .skip-link:focus{left:12px}
+
+      .header{
+        position: sticky;
+        top:0;
+        z-index: 50;
+        backdrop-filter: blur(14px);
+        background: color-mix(in srgb, var(--bg) 75%, transparent);
+        border-bottom: 1px solid var(--border);
+      }
+      .header__inner{
+        display:flex;
+        align-items:center;
+        gap: 16px;
+        padding: 14px 20px;
+      }
+      .brand{display:flex; align-items:center; gap:12px; text-decoration:none}
+      .brand__logo{
+        width: 38px; height: 38px; border-radius: 12px;
+        display:grid; place-items:center;
+        font-weight:700;
+        background: linear-gradient(135deg, var(--brand), var(--brand-2));
+        color: #061021;
+        box-shadow: var(--shadow);
+      }
+      .brand__name{font-weight:700; letter-spacing:.2px}
+
+      .nav{display:flex; gap: 14px; margin-left: 8px}
+      .nav__link{
+        text-decoration:none;
+        opacity: .85;
+        padding: 8px 10px;
+        border-radius: 12px;
+      }
+      .nav__link:hover{background: var(--panel); opacity: 1}
+
+      .header__actions{margin-left:auto; display:flex; align-items:center; gap:10px}
+
+      .btn{
+        display:inline-flex; align-items:center; gap: 10px;
+        border-radius: 14px;
+        padding: 10px 14px;
+        border: 1px solid var(--border);
+        background: var(--panel);
+        color: var(--text);
+        cursor: pointer;
+        text-decoration:none;
+        font-weight:600;
+        transition: transform .12s ease, background .12s ease, border-color .12s ease;
+      }
+      .btn:hover{transform: translateY(-1px); border-color: color-mix(in srgb, var(--border) 60%, var(--brand) 40%)}
+      .btn:active{transform: translateY(0)}
+      .btn--primary{
+        background: linear-gradient(135deg, var(--brand), var(--brand-2));
+        border-color: transparent;
+        color: #061021;
+      }
+      .btn--ghost{background: transparent}
+      .btn__label{font-weight:700}
+
+      .hamburger{
+        display:none;
+        margin-left: 8px;
+        width: 44px; height: 44px;
+        border-radius: 14px;
+        border: 1px solid var(--border);
+        background: transparent;
+        cursor:pointer;
+      }
+      .hamburger span{
+        display:block;
+        width: 18px;
+        height: 2px;
+        background: var(--text);
+        margin: 4px auto;
+        border-radius: 99px;
+        opacity: .85;
+      }
+
+      .mobile-nav{
+        display:grid;
+        gap: 6px;
+        padding: 10px 20px 18px;
+      }
+      .mobile-nav__link{
+        text-decoration:none;
+        padding: 10px 12px;
+        border-radius: 14px;
+        background: var(--panel);
+        border: 1px solid var(--border);
+      }
+
+      .hero{padding: 56px 0 26px}
+      .hero__inner{
+        display:grid;
+        grid-template-columns: 1.35fr .9fr;
+        gap: 26px;
+        align-items: center;
+      }
+      .badge{
+        display:inline-flex;
+        gap: 8px;
+        align-items:center;
+        padding: 6px 10px;
+        border-radius: 999px;
+        border: 1px solid var(--border);
+        background: color-mix(in srgb, var(--panel) 75%, transparent);
+        width: fit-content;
+        opacity: .9;
+        font-weight: 600;
+      }
+      .hero__title{
+        margin: 14px 0 10px;
+        font-size: clamp(2rem, 3vw, 3rem);
+        line-height: 1.12;
+        letter-spacing: -0.02em;
+      }
+      .hero__subtitle{
+        margin: 0 0 18px;
+        color: var(--muted);
+        max-width: 58ch;
+      }
+      .hero__cta{display:flex; gap: 10px; flex-wrap: wrap}
+
+      .stats{display:flex; gap: 10px; margin-top: 18px; flex-wrap: wrap}
+      .stat{
+        border: 1px solid var(--border);
+        background: var(--panel);
+        border-radius: var(--radius);
+        padding: 12px 14px;
+        min-width: 120px;
+      }
+      .stat__num{font-size: 1.25rem; font-weight:800}
+      .stat__label{color: var(--muted); font-weight:600}
+
+      .card{
+        border-radius: var(--radius);
+        border: 1px solid var(--border);
+        background: color-mix(in srgb, var(--panel) 78%, transparent);
+        box-shadow: var(--shadow);
+        overflow:hidden;
+      }
+      .card__top{
+        display:flex; align-items:center; justify-content:space-between;
+        padding: 12px 14px;
+        border-bottom: 1px solid var(--border);
+      }
+      .chip{
+        font-weight:700;
+        font-size: 0.85rem;
+        padding: 6px 10px;
+        border-radius: 999px;
+        background: var(--panel-2);
+        border: 1px solid var(--border);
+      }
+      .dot-row{display:flex; gap: 6px}
+      .dot{width: 10px; height: 10px; border-radius: 99px; opacity:.85}
+      .dot--r{background:#ff5f57}
+      .dot--y{background:#febc2e}
+      .dot--g{background:#28c840}
+      .card__body{padding: 18px 18px 20px}
+      .mono{font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace; opacity: .75; margin: 0 0 10px}
+      .card__title{margin: 0 0 6px}
+      .card__text{margin: 0 0 12px; color: var(--muted)}
+      .checklist{margin: 0; padding-left: 18px; color: var(--muted); font-weight:600}
+      .checklist li{margin: 6px 0}
+
+      .section{padding: 44px 0}
+      .section--alt{
+        background: color-mix(in srgb, var(--panel) 62%, transparent);
+        border-top: 1px solid var(--border);
+        border-bottom: 1px solid var(--border);
+      }
+      .section__head{margin-bottom: 18px}
+      .section__title{margin: 0 0 6px; font-size: 1.7rem}
+      .section__subtitle{margin: 0; color: var(--muted)}
+
+      .grid{
+        display:grid;
+        grid-template-columns: repeat(3, minmax(0,1fr));
+        gap: 12px;
+      }
+      .feature{
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        background: var(--panel);
+        padding: 16px;
+      }
+      .feature__title{margin: 0 0 6px}
+      .feature__text{margin:0; color: var(--muted)}
+
+      .gallery{
+        display:grid;
+        grid-template-columns: repeat(3, minmax(0,1fr));
+        gap: 12px;
+      }
+      .shot{
+        border-radius: var(--radius);
+        overflow:hidden;
+        border: 1px solid var(--border);
+        background: var(--panel);
+        text-decoration:none;
+        transition: transform .12s ease, border-color .12s ease;
+      }
+      .shot:hover{transform: translateY(-2px); border-color: color-mix(in srgb, var(--border) 55%, var(--brand) 45%)}
+      .shot__img{
+        height: 150px;
+        background-size: 120% 120%;
+        background-position: 30% 30%;
+        filter: saturate(1.1);
+      }
+      .shot__img--a{background-image: radial-gradient(circle at 30% 20%, rgba(0,212,255,.9), transparent 45%), radial-gradient(circle at 70% 60%, rgba(124,92,255,.9), transparent 55%), linear-gradient(135deg, rgba(0,0,0,.15), rgba(0,0,0,.35))}
+      .shot__img--b{background-image: radial-gradient(circle at 20% 30%, rgba(124,92,255,.85), transparent 45%), radial-gradient(circle at 70% 30%, rgba(255,214,0,.55), transparent 50%), linear-gradient(135deg, rgba(0,0,0,.15), rgba(0,0,0,.35))}
+      .shot__img--c{background-image: radial-gradient(circle at 25% 70%, rgba(0,212,255,.85), transparent 45%), radial-gradient(circle at 70% 30%, rgba(255,90,120,.6), transparent 50%), linear-gradient(135deg, rgba(0,0,0,.15), rgba(0,0,0,.35))}
+      .shot__meta{padding: 12px 14px}
+      .shot__title{font-weight:800}
+      .shot__desc{color: var(--muted); font-weight:600}
+
+      .contact{
+        display:grid;
+        grid-template-columns: 1.3fr .7fr;
+        gap: 14px;
+        align-items:start;
+      }
+      .form{
+        border: 1px solid var(--border);
+        background: var(--panel);
+        border-radius: var(--radius);
+        padding: 16px;
+        display:grid;
+        grid-template-columns: repeat(2, minmax(0,1fr));
+        gap: 12px;
+      }
+      .field{display:grid; gap: 8px}
+      .field--full{grid-column: 1 / -1}
+      .field__label{font-weight:800; font-size: .95rem}
+      .field__input{
+        width:100%;
+        padding: 12px 12px;
+        border-radius: 14px;
+        border: 1px solid var(--border);
+        background: color-mix(in srgb, var(--bg) 82%, transparent);
+        color: var(--text);
+        outline:none;
+      }
+      .field__input:focus{
+        border-color: color-mix(in srgb, var(--brand) 70%, var(--border) 30%);
+        box-shadow: 0 0 0 4px color-mix(in srgb, var(--brand) 15%, transparent);
+      }
+      .field__textarea{resize: vertical; min-height: 120px}
+      .form__actions{display:flex; gap: 10px; flex-wrap: wrap}
+
+      .aside__box{
+        border: 1px solid var(--border);
+        background: color-mix(in srgb, var(--panel) 78%, transparent);
+        border-radius: var(--radius);
+        padding: 16px;
+      }
+      .aside__title{margin: 0 0 10px}
+      .aside__list{margin: 0; padding-left: 18px; color: var(--muted); font-weight: 650}
+      .aside__list li{margin: 8px 0}
+
+      .footer{padding: 18px 0 32px}
+      .footer__inner{
+        display:flex;
+        justify-content:space-between;
+        gap: 12px;
+        align-items:center;
+        color: var(--muted);
+        border-top: 1px solid var(--border);
+        padding-top: 14px;
+      }
+      .footer__link{opacity: .9}
+      .footer__link:hover{opacity: 1}
+
+      .toast{
+        position: fixed;
+        left: 50%;
+        bottom: 18px;
+        transform: translateX(-50%);
+        width: min(520px, calc(100% - 24px));
+        border-radius: 16px;
+        border: 1px solid var(--border);
+        background: color-mix(in srgb, var(--bg) 75%, transparent);
+        backdrop-filter: blur(12px);
+        box-shadow: var(--shadow);
+        padding: 12px 12px 12px 14px;
+        display:flex;
+        align-items:center;
+        justify-content:space-between;
+        gap: 10px;
+      }
+      .toast__msg{color: var(--text); font-weight: 650}
+      .toast__close{
+        width: 38px; height: 38px;
+        border-radius: 14px;
+        border: 1px solid var(--border);
+        background: transparent;
+        color: var(--text);
+        cursor:pointer;
+        font-size: 20px;
+        line-height: 1;
+      }
+
+      @media (max-width: 880px){
+        .nav{display:none}
+        .hamburger{display:inline-block}
+        .header__actions{margin-left:auto}
+        .hero__inner{grid-template-columns: 1fr}
+        .hero__card{order: -1}
+        .grid{grid-template-columns: 1fr}
+        .gallery{grid-template-columns: 1fr}
+        .contact{grid-template-columns: 1fr}
+        .form{grid-template-columns: 1fr}
+        .footer__inner{flex-direction:column; align-items:flex-start}
+      }
+    </style>
   </head>
   <body>
     <a class="skip-link" href="#main">Lewati ke konten</a>
@@ -67,12 +433,12 @@
 
             <div class="stats" aria-label="Statistik ringkas">
               <div class="stat">
-                <div class="stat__num">3</div>
-                <div class="stat__label">File</div>
+                <div class="stat__num">1</div>
+                <div class="stat__label">File HTML</div>
               </div>
               <div class="stat">
-                <div class="stat__num">1</div>
-                <div class="stat__label">Halaman</div>
+                <div class="stat__num">0</div>
+                <div class="stat__label">Asset lain</div>
               </div>
               <div class="stat">
                 <div class="stat__num">0</div>
@@ -92,10 +458,10 @@
                 </div>
               </div>
               <div class="card__body">
-                <p class="mono">/tersarah-web</p>
+                <p class="mono">index-single.html</p>
                 <h2 class="card__title">Terserah Studio</h2>
                 <p class="card__text">
-                  Start kecil. Iterasi cepat. Buat versi berikutnya kapan pun kamu mau.
+                  Versi “1 file” biar aman saat upload ke Vercel (nggak ada CSS/JS yang kelupaan).
                 </p>
                 <ul class="checklist">
                   <li>Responsif</li>
@@ -126,7 +492,7 @@
             </article>
             <article class="feature">
               <h3 class="feature__title">Tanpa framework</h3>
-              <p class="feature__text">Cukup buka file HTML, atau jalankan server lokal.</p>
+              <p class="feature__text">Cukup upload file ini aja (atau jadikan index.html).</p>
             </article>
           </div>
         </div>
@@ -228,7 +594,140 @@
       <button class="toast__close" id="toastClose" type="button" aria-label="Tutup">×</button>
     </div>
 
-    <script src="./script.js"></script>
+    <script>
+      function getStoredTheme() {
+        try {
+          return localStorage.getItem("theme");
+        } catch {
+          return null;
+        }
+      }
+
+      function setStoredTheme(theme) {
+        try {
+          localStorage.setItem("theme", theme);
+        } catch {
+          // ignore
+        }
+      }
+
+      function applyTheme(theme) {
+        const root = document.documentElement;
+        const icon = document.getElementById("themeIcon");
+
+        if (theme === "light") {
+          root.setAttribute("data-theme", "light");
+          if (icon) icon.textContent = "☀️";
+        } else {
+          root.removeAttribute("data-theme");
+          if (icon) icon.textContent = "🌙";
+        }
+      }
+
+      function showToast(message) {
+        const toast = document.getElementById("toast");
+        const toastMsg = document.getElementById("toastMsg");
+        const toastClose = document.getElementById("toastClose");
+
+        if (!toast || !toastMsg || !toastClose) return;
+
+        toastMsg.textContent = message;
+        toast.hidden = false;
+
+        const close = () => {
+          toast.hidden = true;
+        };
+
+        toastClose.onclick = close;
+        window.clearTimeout(showToast._t);
+        showToast._t = window.setTimeout(close, 3500);
+      }
+
+      function wireUpMobileMenu() {
+        const btn = document.getElementById("menuToggle");
+        const nav = document.getElementById("mobileNav");
+        if (!btn || !nav) return;
+
+        const close = () => {
+          nav.hidden = true;
+          btn.setAttribute("aria-label", "Buka menu");
+        };
+
+        btn.addEventListener("click", () => {
+          nav.hidden = !nav.hidden;
+          btn.setAttribute("aria-label", nav.hidden ? "Buka menu" : "Tutup menu");
+        });
+
+        nav.querySelectorAll("a").forEach((a) => a.addEventListener("click", close));
+        window.addEventListener("resize", () => {
+          if (window.innerWidth > 880) close();
+        });
+      }
+
+      function wireUpSmoothScrollOffset() {
+        // Offset karena header sticky
+        document.querySelectorAll('a[href^="#"]').forEach((a) => {
+          a.addEventListener("click", (e) => {
+            const href = a.getAttribute("href");
+            if (!href || href === "#") return;
+
+            const target = document.querySelector(href);
+            if (!target) return;
+
+            e.preventDefault();
+            const header = document.querySelector(".header");
+            const offset = (header?.getBoundingClientRect().height ?? 0) + 10;
+
+            const top = target.getBoundingClientRect().top + window.scrollY - offset;
+            window.scrollTo({ top, behavior: "smooth" });
+            history.pushState(null, "", href);
+          });
+        });
+      }
+
+      function wireUpThemeToggle() {
+        const btn = document.getElementById("themeToggle");
+        if (!btn) return;
+
+        const stored = getStoredTheme();
+        const prefersLight =
+          window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches;
+
+        const initial = stored ?? (prefersLight ? "light" : "dark");
+        applyTheme(initial);
+
+        btn.addEventListener("click", () => {
+          const isLight = document.documentElement.getAttribute("data-theme") === "light";
+          const next = isLight ? "dark" : "light";
+          applyTheme(next);
+          setStoredTheme(next);
+        });
+      }
+
+      function wireUpForm() {
+        const form = document.getElementById("contactForm");
+        if (!form) return;
+
+        form.addEventListener("submit", (e) => {
+          e.preventDefault();
+          const data = new FormData(form);
+          const name = String(data.get("name") ?? "").trim() || "teman";
+          showToast(`Mantap, ${name}! Pesanmu tersimpan (simulasi).`);
+          form.reset();
+        });
+      }
+
+      function setYear() {
+        const el = document.getElementById("year");
+        if (el) el.textContent = String(new Date().getFullYear());
+      }
+
+      setYear();
+      wireUpThemeToggle();
+      wireUpMobileMenu();
+      wireUpSmoothScrollOffset();
+      wireUpForm();
+    </script>
   </body>
 </html>
 
